@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Charged but the Subscription Is Not Activated: Hold, Wrong Account, or Failed Posting</title>
+<meta name="description" content="Your card was charged and the app still shows Free. A payer-side guide that separates a pending hold from a settled charge, a wrong-account purchase from a failed activation, and says what OpenAI and Anthropic actually publish, and which numbers they do not. Sells nothing.">
+<link rel="canonical" href="https://waiav123.github.io/charged-but-not-activated/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Charged but the Subscription Is Not Activated: Hold, Wrong Account, or Failed Posting">
+<meta property="og:type" content="article">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"The charge shows on my statement but the app still says Free plan. Is the money gone?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily. Many bank apps show an authorisation hold the moment a merchant asks for the amount, before the charge is settled. A hold is a reservation, not a completed payment, and it can disappear on its own or convert into a posted charge later. The first step is to check whether the line is marked pending or posted, then compare the purchase identity with the account you are looking at."}},
+{"@type":"Question","name":"I paid with Apple or Google and the web account did not change. Why?","acceptedAnswer":{"@type":"Answer","text":"In-app purchases attach to the Apple ID or Google account that made them, which is often not the same identity as the web account you are logged into. The subscription exists, but it lives on the store side; the web billing page shows a different product and will still read as Free. Check the store subscription list first, and sign in to the web with the same email the store receipt names."}},
+{"@type":"Question","name":"I was charged on the right email and it still shows Free. What now?","acceptedAnswer":{"@type":"Answer","text":"If the charge is posted, not pending, and the account email matches the receipt, then either the activation did not complete on the merchant side or the charge is a duplicate of an earlier one. OpenAI's help centre says not to retry a payment when the invoice is already paid or void, so a second checkout is the wrong move. Send the merchant the receipt id from the invoice page rather than the statement, because support looks the payment up by invoice, not by card line."}},
+{"@type":"Question","name":"How long should activation take?","acceptedAnswer":{"@type":"Answer","text":"Neither OpenAI nor Anthropic publishes an activation latency number, and this page does not invent one. What is published is the failure path: Anthropic states that when a payment method fails the account is downgraded, and OpenAI documents that a paid or void invoice should not be retried. Anything beyond those statements is observation, not policy, so treat any precise minute figure you read elsewhere as unverified."}},
+{"@type":"Question","name":"Can I just pay again with another card to force it through?","acceptedAnswer":{"@type":"Answer","text":"That is the one move that reliably creates a second charge. A paid invoice should not be retried, per OpenAI's own help page, and a retry while the first payment is still in a pending state can leave two holds against the same subscription. Clear the pending state or get a refund confirmation for the first attempt before starting a second one."}}
+]}
+</script>
+<style>
+:root{--ink:#1a1a1a;--muted:#666;--line:#e3e3e3;--accent:#0f5c4d;--bg:#fbfaf7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:#fff}
+header.site .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+.brand{font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.02em}
+nav a{margin-left:16px;color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.35;margin:32px 0 10px}
+h2{font-size:1.2rem;margin:36px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:22px 0 8px}
+.meta{color:var(--muted);font-size:13px;margin:0 0 22px}
+.lead{font-size:1.05rem}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f3f1eb;font-weight:600}
+code{background:#efeee9;padding:1px 5px;border-radius:3px;font-size:13px}
+ul,ol{padding-left:22px}
+li{margin:6px 0}
+.callout{border-left:3px solid var(--accent);background:#fff;padding:12px 16px;margin:24px 0;font-size:14px}
+details{background:#fff;border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+footer.site{border-top:1px solid var(--line);margin-top:48px;padding:22px 0;color:var(--muted);font-size:13px;background:#fff}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./">Payment Error Notes</a>
+    <nav>
+      <a href="#hold">Hold or charge</a>
+      <a href="#forms">Four ways it stalls</a>
+      <a href="#published">What is published</a>
+      <a href="#order">Order of checks</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>Charged, but the subscription still shows Free: hold, wrong account, or failed posting?</h1>
+  <p class="meta">Checked 15 December 2026 · about 1,700 words · 9 minute read</p>
+
+  <p class="lead">A line appears on the card, the invoice email never arrives, the app still says Free, and the only visible thing to do is pay again. That second payment is where most of the damage happens, because the first one is frequently not a payment at all. This page walks the four points where a charge and an activation come apart, in the order they should be checked, and it sells nothing.</p>
+
+  <p>Everything below is written for the payer. Where a number is not published by the merchant, the page says so instead of filling the gap with a figure, because the gap is the one thing that cannot be checked from a blog post.</p>
+
+  <h2 id="hold">First distinction: an authorisation hold is not a charge</h2>
+
+  <p>When a card is used, the merchant asks the issuer to reserve the amount. Most banking apps display that reservation within seconds, with the same merchant name the settled charge will later carry. The difference shows up in one field: the line is marked <strong>pending</strong> (or holds the amount from available balance without reducing the ledger balance) until the merchant captures it. A hold that is never captured expires on its own; a hold that is captured turns into a posted charge and produces an invoice.</p>
+
+  <p>This single field explains a large share of "charged but not activated" complaints: the reservation is visible, the activation has not happened because the payment was never completed, and retrying the checkout adds a second reservation against the same subscription.</p>
+
+  <table>
+    <thead>
+      <tr><th>Symptom</th><th>Responsible party</th><th>Action</th><th>Retry window</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Line marked pending, no invoice email</td>
+        <td>Processor</td>
+        <td>Wait for capture or expiry, do not re-checkout yet</td>
+        <td>after 5 business days</td>
+      </tr>
+      <tr>
+        <td>Line posted, invoice page shows paid</td>
+        <td>Merchant</td>
+        <td>Send invoice id to support, ask for activation check</td>
+        <td>do not retry</td>
+      </tr>
+      <tr>
+        <td>Line posted, invoice page shows unpaid or void</td>
+        <td>Processor</td>
+        <td>Ask issuer for settlement status of that reference</td>
+        <td>do not retry</td>
+      </tr>
+      <tr>
+        <td>Line posted twice, same amount, minutes apart</td>
+        <td>You</td>
+        <td>Request refund on the duplicate, keep one invoice</td>
+        <td>do not retry</td>
+      </tr>
+      <tr>
+        <td>Line posted, but on a different merchant name</td>
+        <td>You</td>
+        <td>Match the descriptor to the store receipt, not the web</td>
+        <td>do not retry</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Bottom line: until the line is posted and an invoice exists, the subscription has not been bought, and paying again buys a second problem rather than the first one.</p>
+
+  <h2 id="forms">Four ways a real charge stops short of activation</h2>
+
+  <p>Once the line is confirmed as posted, the remaining causes are small in number. Each has a different owner, and only one of them is fixed by the payer alone.</p>
+
+  <table>
+    <thead>
+      <tr><th>Symptom</th><th>Responsible party</th><th>Action</th><th>Retry window</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Charge on Apple or Google receipt, web still Free</td>
+        <td>You</td>
+        <td>Open the store subscription list, check which identity paid</td>
+        <td>immediately</td>
+      </tr>
+      <tr>
+        <td>Charge on the right email, plan unchanged</td>
+        <td>Merchant</td>
+        <td>Quote the invoice id, ask whether the plan was applied</td>
+        <td>do not retry</td>
+      </tr>
+      <tr>
+        <td>Two accounts, one paid, one open in the browser</td>
+        <td>You</td>
+        <td>Sign out fully, sign in with the receipt email</td>
+        <td>immediately</td>
+      </tr>
+      <tr>
+        <td>Team workspace paid, personal seat used</td>
+        <td>You</td>
+        <td>Activate the seat inside the workspace, not the personal page</td>
+        <td>immediately</td>
+      </tr>
+      <tr>
+        <td>Prepaid card charged, credits not added</td>
+        <td>Merchant</td>
+        <td>Check the card type rule for the product before disputing</td>
+        <td>do not retry</td>
+      </tr>
+      <tr>
+        <td>Invoice paid, account still shows downgraded</td>
+        <td>Merchant</td>
+        <td>Ask for the downgrade reason with the paid invoice attached</td>
+        <td>do not retry</td>
+      </tr>
+      <tr>
+        <td>Card charged, refund issued instead of activation</td>
+        <td>Processor</td>
+        <td>Wait for the reversal to post, then buy once more</td>
+        <td>after refund posts</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Bottom line: the payer fixes identity problems in minutes, and only a merchant can fix a posting problem, so the split matters more than the wording of the error.</p>
+
+  <h2 id="published">What OpenAI and Anthropic actually publish about this path</h2>
+
+  <p>Both companies document the failure route more narrowly than people assume. The table below separates what is stated on their help pages from what is not stated anywhere official, so a page like this one does not have to guess.</p>
+
+  <table>
+    <thead>
+      <tr><th>Question</th><th>OpenAI</th><th>Anthropic</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Retry after a payment succeeded?</td>
+        <td>No. Help centre states not to retry a payment when the invoice is paid or void</td>
+        <td>Not addressed in the same words; billing guidance says subscriptions are paid by card</td>
+      </tr>
+      <tr>
+        <td>What happens when a payment fails?</td>
+        <td>Checkout declines are grouped into a short set of causes, each with a next step</td>
+        <td>Help centre states the account is downgraded when the payment method fails</td>
+      </tr>
+      <tr>
+        <td>Accepted payment methods</td>
+        <td>Standard cards; prepaid cards cannot be used for API credits</td>
+        <td>Cards for web subscriptions; third-party processors such as PayPal or Venmo are not accepted, ACH only for API billing</td>
+      </tr>
+      <tr>
+        <td>Billing cycle can be changed mid-term?</td>
+        <td>Plan changes take effect by the merchant's own billing rules</td>
+        <td>Stated as not changeable; the documented route is to cancel and resubscribe on the target date, which restarts the cycle</td>
+      </tr>
+      <tr>
+        <td>Activation latency after a posted charge</td>
+        <td>Not published</td>
+        <td>Not published</td>
+      </tr>
+      <tr>
+        <td>Retry count and interval on a failed renewal</td>
+        <td>Not published</td>
+        <td>Not published</td>
+      </tr>
+      <tr>
+        <td>Grace period length before downgrade</td>
+        <td>Not published</td>
+        <td>Not published</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    The last three rows are the ones summarisers keep guessing at. Neither company publishes a retry count, a retry interval, an activation latency, or a grace period in days on the help pages checked for this article. A page that prints any of those as a number is guessing, and a support reply that quotes one should be treated as an individual answer, not as policy.
+  </div>
+
+  <h2 id="order">Order of checks that avoids a second charge</h2>
+
+  <ol>
+    <li><strong>Read the statement line's state.</strong> Pending means no purchase has completed; posted means one has, and an invoice must exist.</li>
+    <li><strong>Find the receipt by email, not by card.</strong> Search the mailbox for the merchant name and the plan name; the receipt names the account that paid.</li>
+    <li><strong>Sign in with that exact address.</strong> Sign out of every session first: a paid team workspace and a personal Free page can both be open in one browser.</li>
+    <li><strong>Check the store side before the web side</strong> when the purchase came through an app store. In-app purchases belong to the store identity, and the merchant's billing page will not list them.</li>
+    <li><strong>Only after a posted charge with no matching plan</strong>, open one support thread with the invoice id, the statement date, and the last four digits. One thread, not one per channel.</li>
+    <li><strong>Never start a second checkout while the first line is pending or paid.</strong> A refund confirmation or a voided invoice is the only clean starting point for a new attempt.</li>
+  </ol>
+
+  <p>The sequence matters because every step before the last one is free, and the last one costs a duplicate hold at best. Most of the pages ranking for this phrase describe support chat paths; the decision that saves the money happens before support is contacted at all.</p>
+
+  <h2 id="faq">Questions this page gets asked in the same order</h2>
+
+  <details>
+    <summary>The charge shows on my statement but the app still says Free plan. Is the money gone?</summary>
+    <p>Not necessarily. Many bank apps show an authorisation hold the moment a merchant asks for the amount, before the charge is settled. A hold is a reservation, not a completed payment, and it can disappear on its own or convert into a posted charge later. Check whether the line is marked pending or posted, then compare the purchase identity with the account you are looking at.</p>
+  </details>
+
+  <details>
+    <summary>I paid with Apple or Google and the web account did not change. Why?</summary>
+    <p>In-app purchases attach to the Apple ID or Google account that made them, which is often not the same identity as the web account you are logged into. The subscription exists, but it lives on the store side; the web billing page shows a different product and will still read as Free. Check the store subscription list first, then sign in to the web with the email the store receipt names.</p>
+  </details>
+
+  <details>
+    <summary>I was charged on the right email and it still shows Free. What now?</summary>
+    <p>If the charge is posted, not pending, and the account email matches the receipt, then either the activation did not complete on the merchant side or the charge duplicates an earlier one. OpenAI's help centre says not to retry a payment when the invoice is already paid or void, so a second checkout is the wrong move. Send the merchant the invoice id, because support looks the payment up by invoice, not by card line.</p>
+  </details>
+
+  <details>
+    <summary>How long should activation take?</summary>
+    <p>Neither OpenAI nor Anthropic publishes an activation latency number, and this page does not invent one. What is published is the failure path: Anthropic states that when a payment method fails the account is downgraded, and OpenAI documents that a paid or void invoice should not be retried. Anything beyond those statements is observation, not policy, so treat any precise minute figure you read elsewhere as unverified.</p>
+  </details>
+
+  <details>
+    <summary>Can I just pay again with another card to force it through?</summary>
+    <p>That is the one move that reliably creates a second charge. A paid invoice should not be retried, per OpenAI's own help page, and a retry while the first payment is still pending can leave two holds against one subscription. Clear the pending state or get a refund confirmation for the first attempt before starting a second one.</p>
+  </details>
+
+  <h2>Related pages here</h2>
+
+  <ul>
+    <li><a href="https://waiav123.github.io/card-declined-ai/">Card declined on an AI subscription: seven reasons and who owns each</a></li>
+    <li><a href="https://waiav123.github.io/code-51-declined/">Card declined, code 51, on a subscription: what it means</a></li>
+    <li><a href="https://waiav123.github.io/chatgpt-renewal-failed/">ChatGPT Plus renewal failed: what OpenAI publishes and what it does not</a></li>
+    <li><a href="https://waiav123.github.io/claude-payment-declined/">Claude Pro payment declined: accepted methods and the address rule</a></li>
+    <li><a href="https://waiav123.github.io/3d-secure-failed/">3D Secure verification failed on a subscription</a></li>
+  </ul>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Payment Error Notes · written for the payer · no products, no affiliate links, no card offers. Last checked 15 December 2026. Payment policies change; the official help page is the authority and this page links to none of them for a reason: it only states what those pages said when read.</p>
+  </div>
+</footer>
+
+</body>
+</html>
